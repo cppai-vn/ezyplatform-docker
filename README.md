@@ -1,6 +1,6 @@
 # EzyPlatform Docker
 
-Java 11 runtime with the **latest EzyPlatform** (1.5.4 at the time of writing) and **EzyArticle preinstalled and activated** (1.4.9 at the time of writing), so a fresh volume opens straight into an admin that can manage pages, posts and page fragments. Database credentials must be supplied at runtime; do not build or commit secrets into the image.
+Java 11 runtime with the **latest EzyPlatform** (1.5.9 at the time of writing) and **EzyArticle preinstalled and activated** (1.5.6 at the time of writing), so a fresh volume opens straight into an admin that can manage pages, posts and page fragments. Database credentials must be supplied at runtime; do not build or commit secrets into the image.
 
 ```sh
 docker build --platform linux/amd64 -t vutadev/ezyplatform-app:latest .
@@ -10,9 +10,9 @@ Without build args the image downloads the latest platform and the latest EzyArt
 
 ```sh
 docker --context orbstack build --platform linux/amd64 \
-  --build-arg EZ_VERSION=1.5.4 --build-arg EZYARTICLE_VERSION=1.4.9 \
-  -t vutadev/ezyplatform-app:1.5.4 .
-docker --context orbstack push vutadev/ezyplatform-app:1.5.4
+  --build-arg EZ_VERSION=1.5.9 --build-arg EZYARTICLE_VERSION=1.5.6 \
+  -t vutadev/ezyplatform-app:1.5.9 .
+docker --context orbstack push vutadev/ezyplatform-app:1.5.9
 ```
 
 | Build arg | Default | Meaning |
@@ -22,7 +22,7 @@ docker --context orbstack push vutadev/ezyplatform-app:1.5.4
 
 `preinstall-modules.py` runs only in the build stage: it validates every ZIP entry before writing (no traversal, no symlinks, no files outside the module's own `admin|web|socket` folders), extracts the module and marks it active in `.runtime/<lane>/<container>.txt`, the same files `cli.sh "activate ..."` writes.
 
-The compose image references are pinned to `1.5.4`; publishing this tag does not deploy it or change `latest`.
+The compose image references are pinned to `1.5.9`; publishing this tag does not deploy it or change `latest`.
 
 ### Existing volumes are not upgraded
 
