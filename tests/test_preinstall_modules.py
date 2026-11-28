@@ -16,7 +16,7 @@ class PreinstallModulesTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name) / "ezyplatform"
         (self.root / "settings").mkdir(parents=True)
-        (self.root / "settings/platform.properties").write_text("ezyplatform.version=1.5.9\n")
+        (self.root / "settings/platform.properties").write_text("ezyplatform.version=1.6.1\n")
 
     def tearDown(self):
         self.temp.cleanup()
@@ -31,10 +31,10 @@ class PreinstallModulesTests(unittest.TestCase):
     def official_archive(self):
         return self.archive({
             "/ezyarticle/info.properties": "java.version=1.8\n",
-            "/ezyarticle/admin/plugins/ezyarticle/module.properties": "version=1.5.6\n",
+            "/ezyarticle/admin/plugins/ezyarticle/module.properties": "version=1.5.8\n",
             "/ezyarticle/admin/plugins/ezyarticle/lib/ezyarticle-admin.jar": "jar",
-            "/ezyarticle/web/plugins/ezyarticle/module.properties": "version=1.5.6\n",
-            "/ezyarticle/socket/plugins/ezyarticle/module.properties": "version=1.5.6\n",
+            "/ezyarticle/web/plugins/ezyarticle/module.properties": "version=1.5.8\n",
+            "/ezyarticle/socket/plugins/ezyarticle/module.properties": "version=1.5.8\n",
         })
 
     def runtime(self, lane, kind="plugins"):
